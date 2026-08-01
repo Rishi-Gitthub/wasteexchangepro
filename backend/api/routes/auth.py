@@ -1,7 +1,8 @@
 """Registration and credential endpoints."""
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
+from api.dependencies import get_current_user
 from core.security import create_access_token, hash_password, verify_password
 from models.user import TokenResponse, User, UserLogin, UserRead, UserRegister
 
@@ -48,3 +49,9 @@ async def login(payload: UserLogin) -> TokenResponse:
             headers={"WWW-Authenticate": "Bearer"},
         )
     return TokenResponse(access_token=create_access_token(str(user.id)))
+
+
+@router.get("/me", response_model=UserRead)
+async def get_profile(current_user: User = Depends(get_current_user)) -> UserRead:
+    """Return the authenticated company profile used by the frontend session."""
+    return user_to_read(current_user)
