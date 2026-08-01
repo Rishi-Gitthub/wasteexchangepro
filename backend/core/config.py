@@ -1,0 +1,21 @@
+"""Environment-backed application settings."""
+
+from dataclasses import dataclass
+from os import getenv
+
+
+@dataclass(frozen=True)
+class Settings:
+    mongodb_url: str = getenv("MONGODB_URL", "mongodb://localhost:27017")
+    mongodb_database: str = getenv("MONGODB_DATABASE", "wastexchange")
+    jwt_secret_key: str = getenv(
+        "JWT_SECRET_KEY",
+        "development-only-secret-key-replace-before-production-2026",
+    )
+    jwt_algorithm: str = getenv("JWT_ALGORITHM", "HS256")
+    jwt_access_token_expire_minutes: int = int(
+        getenv("JWT_ACCESS_TOKEN_EXPIRE_MINUTES", "60")
+    )
+
+
+settings = Settings()
