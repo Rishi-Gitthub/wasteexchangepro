@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
-import logoAsset from "@/assets/logo.asset.json";
+import logo from "@/assets/logo.jpg";
 
 const columns = [
   {
@@ -32,7 +32,7 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-2.5">
             <img
-              src={logoAsset.url}
+              src={logo}
               alt="wasteXchange logo"
               width={36}
               height={36}

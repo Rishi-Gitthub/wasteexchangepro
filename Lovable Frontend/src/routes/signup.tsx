@@ -4,7 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { Reveal } from "@/components/motion/Reveal";
-import logoAsset from "@/assets/logo.asset.json";
+import logo from "@/assets/logo.jpg";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/signup")({
@@ -35,7 +35,7 @@ function Signup() {
     <div className="flex min-h-screen items-center justify-center px-4 pt-28 pb-16">
       <Reveal className="w-full max-w-xl">
         <div className="glass-panel rounded-3xl p-9 sm:p-11">
-          <img src={logoAsset.url} alt="wasteXchange" className="mx-auto h-14 w-auto rounded-xl" />
+          <img src={logo} alt="wasteXchange" className="mx-auto h-14 w-auto rounded-xl" />
           <h1 className="font-display mt-6 text-center text-3xl font-bold">
             Create your exchange account
           </h1>

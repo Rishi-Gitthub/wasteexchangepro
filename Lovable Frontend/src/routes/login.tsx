@@ -3,7 +3,7 @@ import { ArrowRight, Lock, Mail } from "lucide-react";
 import { toast } from "sonner";
 
 import { Reveal } from "@/components/motion/Reveal";
-import logoAsset from "@/assets/logo.asset.json";
+import logo from "@/assets/logo.jpg";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -29,7 +29,7 @@ function Login() {
     <div className="grid min-h-screen px-4 pt-28 pb-16 lg:grid-cols-2 lg:gap-12">
       <Reveal className="flex items-center justify-center">
         <div className="glass-panel w-full max-w-md rounded-3xl p-9">
-          <img src={logoAsset.url} alt="wasteXchange" className="mx-auto h-14 w-auto rounded-xl" />
+          <img src={logo} alt="wasteXchange" className="mx-auto h-14 w-auto rounded-xl" />
           <h1 className="font-display mt-6 text-center text-3xl font-bold">Welcome back</h1>
           <p className="text-muted-foreground mt-2 text-center text-sm">
             Sign in to your exchange workspace.

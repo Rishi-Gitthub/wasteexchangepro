@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-B5yqYJvp.js";import{t}from"./marketplace._listingId-ujA-EPZ7.js";var n=e(),r=()=>(0,n.jsx)(t,{title:`This lot didn't load`});export{r as errorComponent};

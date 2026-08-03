@@ -71,13 +71,13 @@ export function Hero() {
           Predictive surplus matching · Nagpur cluster pilot live
         </motion.div>
 
-        <h1 className="font-display mt-7 max-w-4xl text-5xl leading-[0.95] font-bold sm:text-6xl lg:text-8xl">
-          <TextReveal text="Transform industrial" />
-          <br />
-          <span className="text-gradient-brand">
-            <TextReveal text="waste into opportunity." delay={0.25} />
-          </span>
-        </h1>
+        <h1 className="font-display mt-7 max-w-4xl text-5xl font-bold leading-tight sm:text-6xl lg:text-8xl">
+  Transform industrial
+  <br />
+  <span className="text-gradient-brand">
+    waste into opportunity.
+  </span>
+</h1>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}

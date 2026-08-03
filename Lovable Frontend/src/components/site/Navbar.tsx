@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
 
-import logoAsset from "@/assets/logo.asset.json";
+import logo from "@/assets/logo.jpg";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -36,7 +36,7 @@ export function Navbar() {
       >
         <Link to="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <img
-            src={logoAsset.url}
+            src={logo}
             alt="wasteXchange logo"
             width={36}
             height={36}
