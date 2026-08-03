@@ -2,6 +2,9 @@
 
 from dataclasses import dataclass
 from os import getenv
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 @dataclass(frozen=True)
@@ -10,7 +13,7 @@ class Settings:
     mongodb_database: str = getenv("MONGODB_DATABASE", "wastexchange")
     jwt_secret_key: str = getenv(
         "JWT_SECRET_KEY",
-        "development-only-secret-key-replace-before-production-2026",
+        "",
     )
     jwt_algorithm: str = getenv("JWT_ALGORITHM", "HS256")
     jwt_access_token_expire_minutes: int = int(
@@ -26,3 +29,6 @@ class Settings:
 
 
 settings = Settings()
+
+if not settings.jwt_secret_key:
+    raise RuntimeError("Set JWT_SECRET_KEY in backend/.env before starting the API")
